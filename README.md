@@ -36,7 +36,7 @@
 # **4\. Data Dictionary**
   ### ตัวแปรเป้าหมาย (Target Variable - y):
           patients_request: จำนวนคำขอเข้าพักรักษาตัวในโรงพยาบาลต่อสัปดาห์
-          
+          <img width="1004" height="357" alt="กราฟ EDA" src="https://github.com/user-attachments/assets/81f19de4-c16d-4ec4-8167-e1a67805a28d" />
             ค่าเฉลี่ย 64.87
             ค่ามัธยฐาน 49.00
             ค่าเบี่ยงเบนมาตรฐาน 58.74
