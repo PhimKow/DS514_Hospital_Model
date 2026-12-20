@@ -17,14 +17,11 @@
 #### 3. เปรียบเทียบและประเมินความเสถียรของแบบจำลองสำหรับข้อมูลอนุกรมเวลาขนาดเล็ก
 
 # **3\. แหล่งที่มาของข้อมูล (Data Source)**
-
-### แหล่งข้อมูลหลัก: 
 ชุดข้อมูลการบริหารจัดการเตียงในโรงพยาบาลจากไฟล์ `Hospital Beds Management.xlsx` (Sheet: `services_weekly`)
 บันทึกข้อมูลรายสัปดาห์ของแผนกต่างๆ รวม **208 แถว 10 คอลัมน์
 Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
 # **4\. Data Dictionary**
-# Data Dictionary
 (ประกอบด้วย 4 ตารางหลัก: `patients.csv`, `services_weekly.csv`, `staff.csv`, `staff_schedule.csv`)
 #### ตารางที่ 1: `patients.csv` (ข้อมูลผู้ป่วย 1,000 ราย)
 | ชื่อคอลัมน์ (Column Name) | ประเภทข้อมูล (Data Type) | คำอธิบาย (Description) | ค่าที่เป็นไปได้ / ช่วงข้อมูล (Values / Range) |
