@@ -19,9 +19,9 @@
 # **3\. แหล่งที่มาของข้อมูล (Data Source)**
 
 ### แหล่งข้อมูลหลัก: 
-    ชุดข้อมูลการบริหารจัดการเตียงในโรงพยาบาลจากไฟล์ `Hospital Beds Management.xlsx` (Sheet: `services_weekly`).
-    บันทึกข้อมูลรายสัปดาห์ของแผนกต่างๆ รวม **208 แถว 10 คอลัมน์**
-    ref: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
+ชุดข้อมูลการบริหารจัดการเตียงในโรงพยาบาลจากไฟล์ `Hospital Beds Management.xlsx` (Sheet: `services_weekly`).
+บันทึกข้อมูลรายสัปดาห์ของแผนกต่างๆ รวม **208 แถว 10 คอลัมน์**
+Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
 # **4\. Data Dictionary**
 # Data Dictionary
@@ -61,14 +61,14 @@
 | `service` | Categorical | แผนกที่สังกัด | `ICU`, `emergency`, `general_medicine`, `surgery` |
 | `present` | Binary | สถานะการเข้าเวรปฏิบัติงาน | `0` = ไม่ได้เข้าเวร, `1` = มาปฏิบัติงาน |
 
-  ### ตัวแปรเป้าหมาย (Target Variable - y):
+### ตัวแปรเป้าหมาย (Target Variable - y):
           
-  ### ตัวแปรทำนาย (Features / Predictors - X):
-  #### Continuous Features:
+### ตัวแปรทำนาย (Features / Predictors - X):
+#### Continuous Features:
 available_beds: จำนวนเตียงที่พร้อมใช้งานในสัปดาห์นั้น (ค่าเฉลี่ย 30.35 เตียง)
-          patient_satisfaction: คะแนนความพึงพอใจของผู้ป่วย (60 - 99 คะแนน)
-          staff_morale: คะแนนขวัญและกำลังใจของบุคลากร 
-  #### Categorical Features:
+patient_satisfaction: คะแนนความพึงพอใจของผู้ป่วย (60 - 99 คะแนน)
+staff_morale: คะแนนขวัญและกำลังใจของบุคลากร 
+#### Categorical Features:
 week: สัปดาห์ที่ในรอบปี (1 - 52)
 month: เดือนที่ (1 - 12)
 service: ประเภทแผนกบริการ ได้แก่ emergency, general_medicine, surgery และอื่นๆ
