@@ -20,7 +20,7 @@
 
 ### แหล่งข้อมูลหลัก: 
 ชุดข้อมูลการบริหารจัดการเตียงในโรงพยาบาลจากไฟล์ `Hospital Beds Management.xlsx` (Sheet: `services_weekly`).
-บันทึกข้อมูลรายสัปดาห์ของแผนกต่างๆ รวม **208 แถว 10 คอลัมน์**
+บันทึกข้อมูลรายสัปดาห์ของแผนกต่างๆ รวม **208 แถว 10 คอลัมน์
 Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
 # **4\. Data Dictionary**
