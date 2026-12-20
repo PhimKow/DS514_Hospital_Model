@@ -17,8 +17,8 @@
 #### 3. เปรียบเทียบและประเมินความเสถียรของแบบจำลองสำหรับข้อมูลอนุกรมเวลาขนาดเล็ก
 
 # **3\. แหล่งที่มาของข้อมูล (Data Source)**
-ชุดข้อมูลการบริหารจัดการเตียงในโรงพยาบาลจากไฟล์ `Hospital Beds Management.xlsx` (Sheet: `services_weekly`)
-บันทึกข้อมูลรายสัปดาห์ของแผนกต่างๆ รวม **208 แถว 10 คอลัมน์
+ชุดข้อมูลการบริหารจัดการเตียงในโรงพยาบาลจากไฟล์ `Hospital Beds Management.xlsx` (Sheet: `services_weekly`)<br>
+บันทึกข้อมูลรายสัปดาห์ของแผนกต่างๆ รวม **208 แถว 10 คอลัมน์<br>
 Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
 # **4\. Data Dictionary**
@@ -78,18 +78,18 @@ patients_request` มีลักษณะเบ้ขวา (Right-skewed, Skew
   ### ความสัมพันธ์ของตัวแปร (Correlation):
 ยอดคำขอเตียงมีความสัมพันธ์ทางบวกสูงเป็นพิเศษกับแผนกฉุกเฉิน (`service_emergency`) และช่วงเกิดเหตุการณ์ไข้หวัดใหญ่ (`event_flu`).
 
-### ตัวแปรเป้าหมาย (Target Variable - y):
+### ตัวแปรเป้าหมาย (Target Variable):
           
-### ตัวแปรทำนาย (Features / Predictors - X):
+### ตัวแปรทำนาย (Features / Predictors):
 #### Continuous Features:
-available_beds: จำนวนเตียงที่พร้อมใช้งานในสัปดาห์นั้น (ค่าเฉลี่ย 30.35 เตียง)
-patient_satisfaction: คะแนนความพึงพอใจของผู้ป่วย (60 - 99 คะแนน)
+available_beds: จำนวนเตียงที่พร้อมใช้งานในสัปดาห์นั้น 
+patient_satisfaction: คะแนนความพึงพอใจของผู้ป่วย 
 staff_morale: คะแนนขวัญและกำลังใจของบุคลากร 
 #### Categorical Features:
-week: สัปดาห์ที่ในรอบปี (1 - 52)
-month: เดือนที่ (1 - 12)
-service: ประเภทแผนกบริการ ได้แก่ emergency, general_medicine, surgery และอื่นๆ
-event: เหตุการณ์พิเศษ ได้แก่ none, flu (การระบาดโรคไข้หวัดใหญ่)
+week: สัปดาห์ที่ในรอบปี 
+month: เดือนที่ 
+service: ประเภทแผนกบริการ 
+event: เหตุการณ์พิเศษ 
 
 
 # **6\. Data Preprocessing**
@@ -99,24 +99,50 @@ event: เหตุการณ์พิเศษ ได้แก่ none, flu (
   * Data Splitting: Stratified 80/20 Split: แบ่งข้อมูลฝึกสอน 166 แถว (80%) และข้อมูลทดสอบ 42 แถว (20%) โดยรักษาสัดส่วนของประเภทแผนก (service) ให้เท่ากันทั้งสองฝั่ง
   * Time-based Split: ทดสอบการแบ่งตามลำดับเวลา (สัปดาห์ที่ 1–41 Train / สัปดาห์ที่ 42–52 Test) สำหรับตัวแปรอนุกรมเวลา
 
-# **7\. การพัฒนาโมเดล (Model Development)**
-โมเดลที่ใช้ในการศึกษา:
-* Linear Regression (Baseline OLS - L9.1)
-* Ridge Regression (L2 Regularization - L9.2 & L11)
-* Lasso Regression (L1 Regularization - L9.2)
-* Decision Tree Regressor (L10) Dummy Regressor (Mean & Median Baselines - L12)
+## 1. Data Preprocessing
 
-### การปรับแต่ง Hyperparameter:
-Ridge Regression: ทดสอบค่า alpha ตั้งแต่ 10^{-4} ถึง 10^4 พบว่า Best alpha = 1.0 ให้ประสิทธิภาพบน Test Set ดีที่สุด
-Lasso Regression: ทดสอบค่า alpha พบว่าหากปรับค่า alpha 1000 ค่าน้ำหนัก Feature ทั้งหมดจะถูกบีบเป็น 0
-Decision Tree: ทดสอบความลึก max_depth (1 ถึง 15) พบว่า Best max_depth = 3 ช่วยควบคุมไม่ให้ต้นไม้เกิดภาวะ Overfitting
-    
-# **8\. การประเมินประสิทธิภาพของโมเดล**
-ดัชนีวัดผลหลัก (Main Metric): 
-    Root Mean Squared Error (RMSE) เนื่องจากผู้ใช้งานหลักคือฝ่ายบริหารโรงพยาบาล การทำนายยอดผู้ป่วยต่ำกว่าความเป็นจริงส่งผลเสียร้ายแรง (เตียงและบุคลากรไม่พอ) RMSE จะช่วยลงโทษความผิดพลาด        ก้อนใหญ่ได้อย่างเหมาะสม
-ดัชนีวัดผลสนับสนุน (Support Metric):
-    R-squared (R^2) Score เพื่อวัดสัดส่วนความแปรปรวนที่โมเดลอธิบายได้
+การเตรียมข้อมูลและป้องกันปัญหา **Data Leakage** ครบทั้ง 4 ด้าน (`Target`, `Temporal`, `Contamination`, `Group`) บนชุดข้อมูล `services_weekly` (4 แผนก × 52 สัปดาห์ = **208 แถว**):
 
+* **Target Leakage Removal:** ตัดคอลัมน์ `patients_admitted` และ `patients_refused` ออกจากตัวแปรต้น (`X`) เนื่องจากเป็นผลลัพธ์ที่ทราบหลังรู้ยอดคำขอเตียง (`patients_request`) แล้ว (ก่อนแก้ไขโมเดลได้ `Test RMSE = 0.0000`, `R² = 1.0000`)
+* **Temporal Ordering & Split:** เรียงข้อมูลตามลำดับเวลา (`week`, `service`) และเปลี่ยนจากการสุ่มแบ่ง (Random Split 80/20 ที่ผันผวนสูงเมื่อเปลี่ยน Seed) มาใช้ **Chronological Time Split**:
+  * **2-way Time Split:** Train (`W1–41`, 164 แถว) / Test (`W42–52`, 44 แถว)
+  * **3-way Time Split:** Train (`W1–31`, 124 แถว) / Validation (`W32–41`, 40 แถว) / Test (`W42–52`, 44 แถว)
+  * ตัดคอลัมน์ `week` ออกจากฟีเจอร์ที่ใช้เทรนเพื่อป้องกันการจำลำดับเวลาตรงๆ
+* **Leak-Free Pipeline (ป้องกัน Contamination):** ใช้ `sklearn.pipeline.Pipeline` ร่วมกับ `ColumnTransformer` เพื่อให้การทำ Transformation เกิดขึ้นเฉพาะบนชุด Train เท่านั้น:
+  * **Numerical Features** (`available_beds`, `patient_satisfaction`, `staff_morale`, `month`): ปรับสเกลด้วย `StandardScaler()`
+  * **Categorical Features** (`service`, `event`): แปลงเป็นตัวเลขด้วย `OneHotEncoder(drop="first", handle_unknown="ignore")`
+* **Group Consideration:** มีแผนก (`service`) เดียวกันปรากฏทั้งใน Train และ Test ซึ่งยอมรับได้ตามขอบเขตโจทย์ (Within-service forecasting)
+
+---
+
+## 2. การพัฒนาโมเดล (Model Development)
+
+กำหนดตัวชี้วัดหลักเป็น **RMSE** (เพื่อลงโทษความผิดพลาดก้อนใหญ่ในช่วงพีคของโรคระบาด) และตัวชี้วัดรองเป็น **R²** โดยเปรียบเทียบกับ 2 เกณฑ์พื้นฐาน (**Baselines**) บนชุด Test (`W42–52`):
+* **Baseline 1 (Dummy Mean):** `RMSE = 65.4301` | `R² = -0.0565`
+* **Baseline 2 (Rolling Mean 3w):** `RMSE = 44.0758` | `R² = 0.5206`
+
+### โมเดลที่ใช้ในการศึกษา:
+1. **OLS Linear Regression (L9.1 / L11.2):** ใช้เป็นโมเดลเชิงเส้นตั้งต้นและใช้วิเคราะห์ปัจจัยหลัก (Key Drivers) ที่มีนัยสำคัญทางสถิติ เช่น `event_flu`, `service_emergency`, `service_general_medicine`, และ `available_beds` (`Test RMSE = 38.9062`, `R² = 0.6265`)
+2. **Ridge Regression - L2 Regularization (L9.2 / L11.2 / L12):** โมเดลเชิงเส้นที่เพิ่มการควบคุมน้ำหนัก (`alpha`) เพื่อลดความผันผวนกับข้อมูลขนาดเล็ก **(คัดเลือกเป็นโมเดลหลักที่แนะนำให้ใช้งาน)**
+3. **Lasso Regression - L1 Regularization (L9.2):** ใช้ศึกษาการหดน้ำหนักและคัดเลือกฟีเจอร์อัตโนมัติ (Feature Selection) ซึ่งจะตัดฟีเจอร์เหลือ `0` ตัวเมื่อ `alpha >= 1,000`
+4. **Decision Tree Regressor (L10 / L11.2):** ใช้ศึกษาพฤติกรรม `Overfitting / Underfitting` ของโมเดลที่ไม่ใช่เชิงเส้น (Non-linear) เมื่อทดสอบจริงพบว่า Overfitting สูงกว่าโมเดลเชิงเส้น (`Train RMSE = 16.1108`, `Test RMSE = 44.3665`)
+
+---
+
+## 3. การปรับแต่ง Hyperparameter และการประเมินความเสถียร (Tuning & Validation)
+
+* **การปรับจูน `alpha` (Ridge & Lasso):** ทดสอบในช่วง Wide Grid ตั้งแต่ `0.0001` ถึง `10,000`
+  * **ผลจากการแบ่ง 2-way vs 3-way Time Split:**
+    * **2-way Split** (จูน `alpha` บน Test โดยตรง): เลือกได้ `alpha = 0.1` (`Test RMSE = 38.8808`, `R² = 0.6270`) — *คะแนนสวยแต่เสี่ยง Test Set Leakage*
+    * **3-way Split** (จูน `alpha` บน Validation `W32–41`): เลือกได้ **`alpha = 10.0`** (`Test RMSE = 44.8900`, `R² = 0.5027`) — *คะแนนที่ซื่อสัตย์และเชื่อถือได้มากกว่า เพราะไม่แอบดูชุด Test*
+* **การปรับจูน Decision Tree (`max_depth` & `min_samples_leaf`):**
+  * `max_depth = None` / `min_samples_leaf = 1`: แตกได้ 193 ใบ เกิด **Overfitting** รุนแรง (`In-sample RMSE = 1.9121`, `R² = 0.9989`)
+  * `min_samples_leaf = 30–50`: ถูกบีบเหลือ 4 ใบตามแผนก เกิด **Underfitting** (`RMSE = 43.4533`, `R² = 0.4501`)
+  * จุดสมดุลที่นำไปทดสอบต่อคือ `max_depth = 3–5` (เลือก `4` ในการเทียบผล L11.2)
+* **การประเมินความเสถียรด้วย TimeSeriesSplit Cross-Validation (`Expanding Window`):**
+  * **`K = 5 Folds`:** `RMSE = 30.2585 ± 10.4771` | `R² = 0.4942 ± 0.1391` | Runtime: `0.3719s`
+  * **`K = 10 Folds`:** **`RMSE = 27.8729 ± 11.0296`** | **`R² = 0.5441 ± 0.1470`** | Runtime: `0.4035s`
+  * *สรุป:* `K = 10` ให้ค่าเฉลี่ยดีกว่าเพราะมีข้อมูลอดีตให้เทรนมากขึ้น แม้ส่วนเบี่ยงเบนมาตรฐาน (SD) จะสูงตามช่วงพีคของโรคระบาดในบางสัปดาห์
 # **9\. ผลการทดลอง (Results)**
 ## สรุปผลการวิเคราะห์หัวข้อ L12: Performance Metrics & Cross-Validation
 
