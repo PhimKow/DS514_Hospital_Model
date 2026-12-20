@@ -64,32 +64,22 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
 1. ภาพรวมความสัมพันธ์ของตัวแปร (Correlation Matrix)
 ![EDA](กราฟ%20EDA.png)
+จากกราฟด้านซ้ายและขวาจะเห็นชัดเจนว่า การกระจายตัวของข้อมูลมีลักษณะ เบ้ขวา (Right-skewed) ครับ โดยค่ากลาง (Median) จะอยู่แถวๆ 50 เคสต่อสัปดาห์ แต่ใน Boxplot ด้านขวาจะเห็น Outliers หรือสัปดาห์ที่ยอดคำขอเตียงพุ่งสูงผิดปกติไปถึง เกือบ 400 เคส
 
 2. ภาพรวมความสัมพันธ์ของตัวแปร (Correlation Matrix)
 ![Correlation Heatmap](Correlation%20Heatmap.png)
+ผลการวิเคราะห์ค่า correlation พบว่ายอดผู้ป่วยที่ต้องการเข้าใช้บริการ (patients_request) มีความสัมพันธ์ทางบวกสูงมากกับยอดผู้ป่วยที่ถูกปฎิเสธ/ส่งต่อ (patients_refused) โดยมีค่าสัมประสิทธิ์สหสัมพันธ์เท่ากับ 0.97 ขณะที่ จำนวนเตียงที่พร้อมใช้งาน (available_beds) มีความสัมพันธ์ทางบวกสูงมากกับยอดผู้ป่วยที่ได้รับการเข้าพักรักษาตัว (patients_admitted) โดยมีค่าสัมประสิทธิ์สหสัมพันธ์เท่ากับ 0.95
 
-  ### การตรวจจับและจัดการ Data Leakage ตั้งแต่แรก: 
-ตรวจพบเงื่อนไข `patients_admitted + patients_refused == patients_request` เป็นจริง 100% ทุกแถว   
-เนื่องจาก `patients_admitted` (ผู้ป่วยที่ได้เข้าพัก) และ `patients_refused` (ผู้ป่วยที่ถูกปฏิเสธ)   
-เป็นข้อมูลที่เกิดขึ้นหลังจบสัปดาห์ จึงได้ทำการตัด 2 คอลัมน์นี้ออกตั้งแต่ขั้นตอน EDA เพื่อป้องกัน **Target Leakage**   
-เหลือข้อมูลสะอาด 8 คอลัมน์.
-  ### การกระจายตัวของตัวแปรเป้าหมาย:
-patients_request` มีลักษณะเบ้ขวา (Right-skewed, Skewness = 2.1873, Kurtosis = 7.01) จากช่วงที่เกิดการระบาดของโรคไข้หวัดใหญ่.
-  ### ความสัมพันธ์ของตัวแปร (Correlation):
-ยอดคำขอเตียงมีความสัมพันธ์ทางบวกสูงเป็นพิเศษกับแผนกฉุกเฉิน (`service_emergency`) และช่วงเกิดเหตุการณ์ไข้หวัดใหญ่ (`event_flu`).
-
-### ตัวแปรเป้าหมาย (Target Variable):
+# **5\. โครงสร้างข้อมูล ตัวแปรเป้าหมาย และตัวแปรทำนาย**
+### ตัวแปรเป้าหมาย (Target Variable): patients_request
           
-### ตัวแปรทำนาย (Features / Predictors):
-#### Continuous Features:
-available_beds: จำนวนเตียงที่พร้อมใช้งานในสัปดาห์นั้น 
-patient_satisfaction: คะแนนความพึงพอใจของผู้ป่วย 
-staff_morale: คะแนนขวัญและกำลังใจของบุคลากร 
-#### Categorical Features:
-week: สัปดาห์ที่ในรอบปี 
-month: เดือนที่ 
-service: ประเภทแผนกบริการ 
-event: เหตุการณ์พิเศษ 
+### ตัวแปรทำนาย (Features / Predictors)
+| กลุ่มตัวแปร (Features) | ชื่อคอลัมน์ | ชนิดข้อมูล | บทบาทใน Model |
+| :--- | :--- | :--- | :--- |
+| Continuous | `available_beds`, `patient_satisfaction`, `staff_morale` | Numeric | ตัวแปรทำนายหลัก |
+| Time / Categorical | `month`, `service`, `event` (none/flu/strike) | Numeric / Cat | One-Hot Encoding (`drop_first=True`) |
+| Temporal Index | `week` (1–52) | Integer | Time Split (ไม่ใช่ซ้ำกับ `month`) |
+| Target Leakage | `patients_admitted`, `patients_refused` | Numeric | ตัดออก (`admitted + refused = request`) |
 
 
 # **6\. Data Preprocessing**
@@ -138,7 +128,6 @@ event: เหตุการณ์พิเศษ
     
 # **9\. ผลการทดลอง (Results)**
 ### 1. การเลือกตัวชี้วัดและเกณฑ์เปรียบเทียบพื้นฐาน (Performance Metrics & Baselines)
-* **บริบทผู้ใช้และความเสี่ยง (User & Costlier Error):** ผู้ใช้งานหลักคือ ฝ่ายบริหารโรงพยาบาล โดยความผิดพลาดที่สร้างความเสียหายมากกว่าคือ การทำนายยอดผู้ป่วยต่ำกว่าความเป็นจริง (Under-prediction) เพราะทำให้เตรียมเตียงและบุคลากรไม่เพียงพอ ส่งผลให้ผู้ป่วยฉุกเฉินล้นแผนกหรือถูกปฏิเสธการรักษา (`patients_refused`)
 * **เกณฑ์วัดผลที่เลือกใช้:** กำหนดให้ **RMSE** เป็นเกณฑ์หลัก (Main Metric) เพื่อลงโทษความผิดพลาดก้อนใหญ่ในช่วงโรคระบาด (`flu`) อย่างเข้มงวด และใช้ **R²** เป็นเกณฑ์รอง (Support Metric) เพื่อวัดสัดส่วนความผันแปรที่ตัวแบบอธิบายได้
 * **ผลลัพธ์เทียบกับ Baseline (บน Time Split Test Set: สัปดาห์ 42–52):** โมเดล **Ridge Regression** (ใน 2-way `alpha = 0.1` ได้ `Test RMSE = 38.8808`) สามารถเอาชนะ Baseline ทั้งสองแบบได้อย่างชัดเจน (ลดความคลาดเคลื่อนลงได้ประมาณ **40.6%** เมื่อเทียบกับ Dummy Mean) ส่วนใน **3-way Time Split** (`alpha = 10.0`, `Test RMSE = 44.8900`) ยังคงชนะ Dummy Mean ขาดลอย และได้คะแนนใกล้เคียงกับ Rolling Mean 3 สัปดาห์
 
