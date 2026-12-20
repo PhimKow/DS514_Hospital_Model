@@ -81,6 +81,7 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 | Temporal Index | `week` (1–52) | Integer | Time Split (ไม่ใช่ซ้ำกับ `month`) |
 | Target Leakage | `patients_admitted`, `patients_refused` | Numeric | ตัดออก (`admitted + refused = request`) |
 
+---
 
 # **6\. Data Preprocessing**
 * **Target Leakage Removal:** ตัดคอลัมน์ `patients_admitted` และ `patients_refused` ออกจากตัวแปรต้น (`X`) เนื่องจากเป็นผลลัพธ์ที่ทราบหลังรู้ยอดคำขอเตียง (`patients_request`) แล้ว (ก่อนแก้ไขโมเดลได้ `Test RMSE = 0.0000`, `R² = 1.0000`)
@@ -123,6 +124,8 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
   * **`K = 5 Folds`:** `RMSE = 30.2585 ± 10.4771` | `R² = 0.4942 ± 0.1391` | Runtime: `0.3719s`
   * **`K = 10 Folds`:** **`RMSE = 27.8729 ± 11.0296`** | **`R² = 0.5441 ± 0.1470`** | Runtime: `0.4035s`
   * *สรุป:* `K = 10` ให้ค่าเฉลี่ยดีกว่าเพราะมีข้อมูลอดีตให้เทรนมากขึ้น แม้ส่วนเบี่ยงเบนมาตรฐาน (SD) จะสูงตามช่วงพีคของโรคระบาดในบางสัปดาห์
+  
+---
     
 # **9\. ผลการทดลอง (Results)**
 ### 9.1 การเลือกตัวชี้วัดและเกณฑ์เปรียบเทียบพื้นฐาน (Performance Metrics & Baselines)
@@ -147,6 +150,8 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 | **K = 5 Fold** | `30.2585 ± 10.4771` | `0.4942 ± 0.1391` | `0.3719 วินาที` | **เสถียรกว่าเล็กน้อย:** ค่าเบี่ยงเบนมาตรฐาน (SD) แคบกว่าและใช้เวลาสั้นกว่าเล็กน้อย |
 | **K = 10 Fold** | `27.8729 ± 11.0296` | `0.5441 ± 0.1470` | `0.4035 วินาที` | **ค่าเฉลี่ยดีกว่า:** RMSE ต่ำกว่าและ R² สูงกว่า แต่ SD กว้างขึ้นเล็กน้อยตามช่วงพีคของแต่ละ Fold |
 
+---
+
 # **10\. สรุปผลการวิเคราะห์/ข้อเสนอแนะสรุปผล**
 
 ### 10.1 พัฒนาและประเมินแบบจำลองพยากรณ์ความต้องการเตียงผู้ป่วย (`patients_request`) รายสัปดาห์ที่ปราศจาก Data Leakage
@@ -156,8 +161,6 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
   * **หลังแก้ Leakage (L11.2):** `Linear Regression` (`38.9062`) และ `Ridge alpha=1.0` (`38.9965`) เอาชนะ `Decision Tree max_depth=4` (`44.3665`) และลด RMSE ลงได้ประมาณ **40.4%** จาก `Dummy Mean`
   * **หลังจูนด้วย 3-way Time Split (L12.2):** `Ridge alpha=10.0` ได้ `Test RMSE = 44.8900` ซึ่งลดลงจาก `Dummy Mean` ได้ **31.4%** (เป็นคะแนนที่ซื่อสัตย์และไร้ Test Leakage)
 * **สถานะ:** **บรรลุเป้าหมาย (Achieved)**
-
----
 
 ### 10.2 ระบุปัจจัยหลัก (Key Drivers) ที่ส่งผลกระทบสูงสุดต่อความต้องการเตียงผู้ป่วย
 * **เป้าหมาย :** วิเคราะห์และตีความค่าน้ำหนักจากแบบจำลองเชิงเส้น (`OLS Linear Regression`) เพื่อจัดอันดับปัจจัย แผนก และเหตุการณ์พิเศษที่มีนัยสำคัญทางสถิติ (`p < 0.05`) ในการขับเคลื่อนยอดคำขอเตียงผู้ป่วย เพื่อใช้ประกอบการวางแผนสำรองเตียงและบุคลากรล่วงหน้า
@@ -169,8 +172,6 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
     * `service_general_medicine` (`+40.73`, `p = 0.000`): แผนกอายุรกรรม
     * `available_beds` (`+0.84`, `p = 0.001`): จำนวนเตียงที่มีความสัมพันธ์ทิศทางเดียวกับยอดคำขอ
 * **สถานะ:** **บรรลุเป้าหมาย (Achieved)**
-
----
 
 ### 10.3 เปรียบเทียบและประเมินความเสถียรของแบบจำลองสำหรับข้อมูลอนุกรมเวลาขนาดเล็ก (208 แถว)
 * **เป้าหมาย :** เปรียบเทียบพฤติกรรม `Overfitting / Underfitting` ระหว่างโมเดลเชิงเส้น (`Linear / Ridge / Lasso`) และ `Decision Tree` รวมถึงวัดความเสถียรข้ามช่วงเวลาด้วย **3-way Time Split** และ **TimeSeriesSplit CV (`K=5` vs `K=10`)** เพื่อคัดเลือกโมเดลที่เหมาะสมที่สุดสำหรับเป็นต้นแบบระบบสนับสนุนการตัดสินใจ (Decision Support)
