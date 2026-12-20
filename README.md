@@ -19,7 +19,7 @@
 # **3\. แหล่งที่มาของข้อมูล (Data Source)**
 
 ### แหล่งข้อมูลหลัก: 
-ชุดข้อมูลการบริหารจัดการเตียงในโรงพยาบาลจากไฟล์ `Hospital Beds Management.xlsx` (Sheet: `services_weekly`).
+ชุดข้อมูลการบริหารจัดการเตียงในโรงพยาบาลจากไฟล์ `Hospital Beds Management.xlsx` (Sheet: `services_weekly`)
 บันทึกข้อมูลรายสัปดาห์ของแผนกต่างๆ รวม **208 แถว 10 คอลัมน์
 Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
