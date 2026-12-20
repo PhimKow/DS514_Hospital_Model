@@ -65,27 +65,27 @@
           
   ### ตัวแปรทำนาย (Features / Predictors - X):
   #### Continuous Features:
-          available_beds: จำนวนเตียงที่พร้อมใช้งานในสัปดาห์นั้น (ค่าเฉลี่ย 30.35 เตียง)
+available_beds: จำนวนเตียงที่พร้อมใช้งานในสัปดาห์นั้น (ค่าเฉลี่ย 30.35 เตียง)
           patient_satisfaction: คะแนนความพึงพอใจของผู้ป่วย (60 - 99 คะแนน)
           staff_morale: คะแนนขวัญและกำลังใจของบุคลากร 
   #### Categorical Features:
-          week: สัปดาห์ที่ในรอบปี (1 - 52)
-          month: เดือนที่ (1 - 12)
-          service: ประเภทแผนกบริการ ได้แก่ emergency, general_medicine, surgery และอื่นๆ
-          event: เหตุการณ์พิเศษ ได้แก่ none, flu (การระบาดโรคไข้หวัดใหญ่)
+week: สัปดาห์ที่ในรอบปี (1 - 52)
+month: เดือนที่ (1 - 12)
+service: ประเภทแผนกบริการ ได้แก่ emergency, general_medicine, surgery และอื่นๆ
+event: เหตุการณ์พิเศษ ได้แก่ none, flu (การระบาดโรคไข้หวัดใหญ่)
 
 # **5\. การวิเคราะห์ข้อมูลเชิงสำรวจ (EDA)**
   ### การตรวจสอบคุณภาพข้อมูล: 
-      ไม่พบค่าสูญหายในทุกคอลัมน์ (**Missing Values = 0**)
+ไม่พบค่าสูญหายในทุกคอลัมน์ (**Missing Values = 0**)
   ### การตรวจจับและจัดการ Data Leakage ตั้งแต่แรก: 
-      ตรวจพบเงื่อนไข `patients_admitted + patients_refused == patients_request` เป็นจริง 100% ทุกแถว   
-      เนื่องจาก `patients_admitted` (ผู้ป่วยที่ได้เข้าพัก) และ `patients_refused` (ผู้ป่วยที่ถูกปฏิเสธ)   
-      เป็นข้อมูลที่เกิดขึ้นหลังจบสัปดาห์ จึงได้ทำการตัด 2 คอลัมน์นี้ออกตั้งแต่ขั้นตอน EDA เพื่อป้องกัน **Target Leakage**   
-      เหลือข้อมูลสะอาด 8 คอลัมน์.
+ตรวจพบเงื่อนไข `patients_admitted + patients_refused == patients_request` เป็นจริง 100% ทุกแถว   
+เนื่องจาก `patients_admitted` (ผู้ป่วยที่ได้เข้าพัก) และ `patients_refused` (ผู้ป่วยที่ถูกปฏิเสธ)   
+เป็นข้อมูลที่เกิดขึ้นหลังจบสัปดาห์ จึงได้ทำการตัด 2 คอลัมน์นี้ออกตั้งแต่ขั้นตอน EDA เพื่อป้องกัน **Target Leakage**   
+เหลือข้อมูลสะอาด 8 คอลัมน์.
   ### การกระจายตัวของตัวแปรเป้าหมาย:
-      `patients_request` มีลักษณะเบ้ขวา (Right-skewed, Skewness = 2.1873, Kurtosis = 7.01) จากช่วงที่เกิดการระบาดของโรคไข้หวัดใหญ่.
+patients_request` มีลักษณะเบ้ขวา (Right-skewed, Skewness = 2.1873, Kurtosis = 7.01) จากช่วงที่เกิดการระบาดของโรคไข้หวัดใหญ่.
   ### ความสัมพันธ์ของตัวแปร (Correlation):
-      ยอดคำขอเตียงมีความสัมพันธ์ทางบวกสูงเป็นพิเศษกับแผนกฉุกเฉิน (`service_emergency`) และช่วงเกิดเหตุการณ์ไข้หวัดใหญ่ (`event_flu`).
+ยอดคำขอเตียงมีความสัมพันธ์ทางบวกสูงเป็นพิเศษกับแผนกฉุกเฉิน (`service_emergency`) และช่วงเกิดเหตุการณ์ไข้หวัดใหญ่ (`event_flu`).
 
 # **6\. Data Preprocessing**
   * Time-Series Sorting: จัดเรียงข้อมูลตามลำดับสัปดาห์และแผนก (week, service)
@@ -99,19 +99,18 @@
 * Linear Regression (Baseline OLS - L9.1)
 * Ridge Regression (L2 Regularization - L9.2 & L11)
 * Lasso Regression (L1 Regularization - L9.2)
-* Decision Tree Regressor (L10)2122Dummy Regressor (Mean & Median Baselines - L12)
+* Decision Tree Regressor (L10) Dummy Regressor (Mean & Median Baselines - L12)
 
 ### การปรับแต่ง Hyperparameter:
-    Ridge Regression: ทดสอบค่า alpha ตั้งแต่ 10^{-4} ถึง 10^4 พบว่า Best alpha = 1.0 ให้ประสิทธิภาพบน Test Set ดีที่สุด
-    Lasso Regression: ทดสอบค่า alpha พบว่าหากปรับค่า alpha 1000 ค่าน้ำหนัก Feature ทั้งหมดจะถูกบีบเป็น 0
-    Decision Tree: ทดสอบความลึก max_depth (1 ถึง 15) พบว่า Best max_depth = 3 ช่วยควบคุมไม่ให้ต้นไม้เกิดภาวะ Overfitting
+Ridge Regression: ทดสอบค่า alpha ตั้งแต่ 10^{-4} ถึง 10^4 พบว่า Best alpha = 1.0 ให้ประสิทธิภาพบน Test Set ดีที่สุด
+Lasso Regression: ทดสอบค่า alpha พบว่าหากปรับค่า alpha 1000 ค่าน้ำหนัก Feature ทั้งหมดจะถูกบีบเป็น 0
+Decision Tree: ทดสอบความลึก max_depth (1 ถึง 15) พบว่า Best max_depth = 3 ช่วยควบคุมไม่ให้ต้นไม้เกิดภาวะ Overfitting
     
 # **8\. การประเมินประสิทธิภาพของโมเดล**
-    ดัชนีวัดผลหลัก (Main Metric): 
-        Root Mean Squared Error (RMSE) เนื่องจากผู้ใช้งานหลักคือฝ่ายบริหารโรงพยาบาล การทำนายยอดผู้ป่วยต่ำกว่าความเป็นจริงส่งผลเสียร้ายแรง  
-        (เตียงและบุคลากรไม่พอ) RMSE จะช่วยลงโทษความผิดพลาดก้อนใหญ่ได้อย่างเหมาะสม
-    ดัชนีวัดผลสนับสนุน (Support Metric):
-        R-squared (R^2) Score เพื่อวัดสัดส่วนความแปรปรวนที่โมเดลอธิบายได้
+ดัชนีวัดผลหลัก (Main Metric): 
+    Root Mean Squared Error (RMSE) เนื่องจากผู้ใช้งานหลักคือฝ่ายบริหารโรงพยาบาล การทำนายยอดผู้ป่วยต่ำกว่าความเป็นจริงส่งผลเสียร้ายแรง (เตียงและบุคลากรไม่พอ) RMSE จะช่วยลงโทษความผิดพลาด        ก้อนใหญ่ได้อย่างเหมาะสม
+ดัชนีวัดผลสนับสนุน (Support Metric):
+    R-squared (R^2) Score เพื่อวัดสัดส่วนความแปรปรวนที่โมเดลอธิบายได้
 
 # **9\. ผลการทดลอง (Results)**
 ## สรุปผลการวิเคราะห์หัวข้อ L12: Performance Metrics & Cross-Validation
@@ -140,8 +139,6 @@
 | **K = 10 Fold** | `27.8729 ± 11.0296` | `0.5441 ± 0.1470` | `0.4035 วินาที` | **ค่าเฉลี่ยดีกว่า:** RMSE ต่ำกว่าและ R² สูงกว่า แต่ SD กว้างขึ้นเล็กน้อยตามช่วงพีคของแต่ละ Fold |
 
 # **10\. สรุปผลการวิเคราะห์/ข้อเสนอแนะสรุปผล**
-## สรุปผลการศึกษาตามวัตถุประสงค์
-
 
 ### 1. พัฒนาและประเมินแบบจำลองพยากรณ์ความต้องการเตียงผู้ป่วย (`patients_request`) รายสัปดาห์ที่ปราศจาก Data Leakage
 * **เป้าหมาย :** สร้างโมเดลพยากรณ์ความต้องการเตียงผู้ป่วยโดยผ่านการตรวจสอบและแก้ไข Data Leakage ครบทั้ง 4 ด้าน (`Target`, `Temporal`, `Contamination`, `Group`) และลดค่าความคลาดเคลื่อน (**RMSE**) บนชุดทดสอบตามลำดับเวลา (สัปดาห์ที่ 42–52) ลงได้อย่างน้อย **30%** เมื่อเทียบกับเกณฑ์พื้นฐาน `Dummy Mean` (`RMSE = 65.4301`)
