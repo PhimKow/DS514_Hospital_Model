@@ -63,10 +63,10 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 ไม่พบค่าสูญหายในทุกคอลัมน์ (**Missing Values = 0**)
 
 1. ภาพรวมความสัมพันธ์ของตัวแปร (Correlation Matrix)
-![แผนภาพโปรเจกต์](กราฟEDA.png)
+![EDA](กราฟ%20EDA.png)
 
 2. ภาพรวมความสัมพันธ์ของตัวแปร (Correlation Matrix)
-![แผนภาพโปรเจกต์](CorrelationHeatmap.png)
+![Correlation Heatmap](Correlation%20Heatmap.png)
 
   ### การตรวจจับและจัดการ Data Leakage ตั้งแต่แรก: 
 ตรวจพบเงื่อนไข `patients_admitted + patients_refused == patients_request` เป็นจริง 100% ทุกแถว   
