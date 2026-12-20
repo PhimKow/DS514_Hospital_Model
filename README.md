@@ -58,6 +58,26 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 | `service` | Categorical | แผนกที่สังกัด | `ICU`, `emergency`, `general_medicine`, `surgery` |
 | `present` | Binary | สถานะการเข้าเวรปฏิบัติงาน | `0` = ไม่ได้เข้าเวร, `1` = มาปฏิบัติงาน |
 
+# **4\. การวิเคราะห์ข้อมูลเชิงสำรวจ (EDA)**
+  ### การตรวจสอบคุณภาพข้อมูล: 
+ไม่พบค่าสูญหายในทุกคอลัมน์ (**Missing Values = 0**)
+
+1. ภาพรวมความสัมพันธ์ของตัวแปร (Correlation Matrix)
+![แผนภาพโปรเจกต์](กราฟEDA.png)
+
+2. ภาพรวมความสัมพันธ์ของตัวแปร (Correlation Matrix)
+![แผนภาพโปรเจกต์](CorrelationHeatmap.png)
+
+  ### การตรวจจับและจัดการ Data Leakage ตั้งแต่แรก: 
+ตรวจพบเงื่อนไข `patients_admitted + patients_refused == patients_request` เป็นจริง 100% ทุกแถว   
+เนื่องจาก `patients_admitted` (ผู้ป่วยที่ได้เข้าพัก) และ `patients_refused` (ผู้ป่วยที่ถูกปฏิเสธ)   
+เป็นข้อมูลที่เกิดขึ้นหลังจบสัปดาห์ จึงได้ทำการตัด 2 คอลัมน์นี้ออกตั้งแต่ขั้นตอน EDA เพื่อป้องกัน **Target Leakage**   
+เหลือข้อมูลสะอาด 8 คอลัมน์.
+  ### การกระจายตัวของตัวแปรเป้าหมาย:
+patients_request` มีลักษณะเบ้ขวา (Right-skewed, Skewness = 2.1873, Kurtosis = 7.01) จากช่วงที่เกิดการระบาดของโรคไข้หวัดใหญ่.
+  ### ความสัมพันธ์ของตัวแปร (Correlation):
+ยอดคำขอเตียงมีความสัมพันธ์ทางบวกสูงเป็นพิเศษกับแผนกฉุกเฉิน (`service_emergency`) และช่วงเกิดเหตุการณ์ไข้หวัดใหญ่ (`event_flu`).
+
 ### ตัวแปรเป้าหมาย (Target Variable - y):
           
 ### ตัวแปรทำนาย (Features / Predictors - X):
@@ -71,18 +91,6 @@ month: เดือนที่ (1 - 12)
 service: ประเภทแผนกบริการ ได้แก่ emergency, general_medicine, surgery และอื่นๆ
 event: เหตุการณ์พิเศษ ได้แก่ none, flu (การระบาดโรคไข้หวัดใหญ่)
 
-# **5\. การวิเคราะห์ข้อมูลเชิงสำรวจ (EDA)**
-  ### การตรวจสอบคุณภาพข้อมูล: 
-ไม่พบค่าสูญหายในทุกคอลัมน์ (**Missing Values = 0**)
-  ### การตรวจจับและจัดการ Data Leakage ตั้งแต่แรก: 
-ตรวจพบเงื่อนไข `patients_admitted + patients_refused == patients_request` เป็นจริง 100% ทุกแถว   
-เนื่องจาก `patients_admitted` (ผู้ป่วยที่ได้เข้าพัก) และ `patients_refused` (ผู้ป่วยที่ถูกปฏิเสธ)   
-เป็นข้อมูลที่เกิดขึ้นหลังจบสัปดาห์ จึงได้ทำการตัด 2 คอลัมน์นี้ออกตั้งแต่ขั้นตอน EDA เพื่อป้องกัน **Target Leakage**   
-เหลือข้อมูลสะอาด 8 คอลัมน์.
-  ### การกระจายตัวของตัวแปรเป้าหมาย:
-patients_request` มีลักษณะเบ้ขวา (Right-skewed, Skewness = 2.1873, Kurtosis = 7.01) จากช่วงที่เกิดการระบาดของโรคไข้หวัดใหญ่.
-  ### ความสัมพันธ์ของตัวแปร (Correlation):
-ยอดคำขอเตียงมีความสัมพันธ์ทางบวกสูงเป็นพิเศษกับแผนกฉุกเฉิน (`service_emergency`) และช่วงเกิดเหตุการณ์ไข้หวัดใหญ่ (`event_flu`).
 
 # **6\. Data Preprocessing**
   * Time-Series Sorting: จัดเรียงข้อมูลตามลำดับสัปดาห์และแผนก (week, service)
