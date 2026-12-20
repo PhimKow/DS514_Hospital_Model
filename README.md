@@ -31,17 +31,48 @@
 ### แหล่งข้อมูลหลัก: 
     ชุดข้อมูลการบริหารจัดการเตียงในโรงพยาบาลจากไฟล์ `Hospital Beds Management.xlsx` (Sheet: `services_weekly`).
     บันทึกข้อมูลรายสัปดาห์ของแผนกต่างๆ รวม **208 แถว 10 คอลัมน์**
-
-              ref: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
+    ref: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
 # **4\. Data Dictionary**
+# Data Dictionary
+(ประกอบด้วย 4 ตารางหลัก: `patients.csv`, `services_weekly.csv`, `staff.csv`, `staff_schedule.csv`)
+#### ตารางที่ 1: `patients.csv` (ข้อมูลผู้ป่วย 1,000 ราย)
+| ชื่อคอลัมน์ (Column Name) | ประเภทข้อมูล (Data Type) | คำอธิบาย (Description) | ค่าที่เป็นไปได้ / ช่วงข้อมูล (Values / Range) |
+| :--- | :--- | :--- | :--- |
+| `patient_id` | String | รหัสประจำตัวผู้ป่วย | `PAT-xxxxxxxx` |
+| `name` | String | ชื่อ-นามสกุลผู้ป่วย | ชื่อผู้ป่วย |
+| `age` | Integer | อายุของผู้ป่วย | 0 - 89 ปี |
+| `arrival_date` | Date | วันที่เข้ารับการรักษา | 2025-01-02 ถึง 2025-12-31 |
+| `departure_date` | Date | วันที่ออกจากโรงพยาบาล | 2025-01-06 ถึง 2026-01-13 |
+| `service` | Categorical | แผนกที่เข้ารับการรักษา | `ICU`, `emergency`, `general_medicine`, `surgery` |
+| `satisfaction` | Integer | คะแนนความพึงพอใจของผู้ป่วย | 60 - 99 คะแนน |
+| `length_of_stay` | Integer (Created) | ระยะเวลาวันนอนโรงพยาบาล (คำนวณเพิ่ม) | 1 - 14 วัน |
+
+#### ตารางที่ 2: `services_weekly.csv` (ข้อมูลเตียงและบริการรายสัปดาห์ 208 แถว)
+| ชื่อคอลัมน์ (Column Name) | ประเภทข้อมูล (Data Type) | คำอธิบาย (Description) | ค่าที่เป็นไปได้ / ช่วงข้อมูล (Values / Range) |
+| :--- | :--- | :--- | :--- |
+| `week` | Integer | สัปดาห์ที่ของปี | 1 - 52 |
+| `month` | Integer | เดือนที่ของปี | 1 - 12 |
+| `service` | Categorical | แผนกที่ให้บริการ | `ICU`, `emergency`, `general_medicine`, `surgery` |
+| `available_beds` | Integer | จำนวนเตียงว่างที่รองรับได้ | 8 - 74 เตียง |
+| `patients_request` | Integer | จำนวนผู้ป่วยที่ร้องขอเข้าพัก | 5 - 388 ราย |
+| `patients_admitted` | Integer | จำนวนผู้ป่วยที่รับเข้าพักจริง | 5 - 74 ราย |
+| `patients_refused` | Integer | จำนวนผู้ป่วยที่ถูกปฏิเสธ | 0 - 363 ราย |
+| `patient_satisfaction` | Integer | คะแนนความพึงพอใจเฉลี่ย | 60 - 99 คะแนน |
+| `staff_morale` | Integer | คะแนนขวัญกำลังใจของบุคลากร | 31 - 99 คะแนน |
+| `event` | Categorical | เหตุการณ์พิเศษที่เกิดขึ้นในสัปดาห์นั้น | `none`, `flu`, `donation`, `strike` |
+
+#### ตารางที่ 3 & 4: `staff.csv` (110 แถว) และ `staff_schedule.csv` (6,552 แถว)
+| ชื่อคอลัมน์ (Column Name) | ประเภทข้อมูล (Data Type) | คำอธิบาย (Description) | ค่าที่เป็นไปได้ / ช่วงข้อมูล (Values / Range) |
+| :--- | :--- | :--- | :--- |
+| `staff_id` | String | รหัสประจำตัวบุคลากร | `STF-xxxxxxxx` |
+| `staff_name` | String | ชื่อ-นามสกุลบุคลากร | ชื่อบุคลากร |
+| `role` | Categorical | ตำแหน่งงาน | `doctor`, `nurse`, `nursing_assistant` |
+| `service` | Categorical | แผนกที่สังกัด | `ICU`, `emergency`, `general_medicine`, `surgery` |
+| `present` | Binary | สถานะการเข้าเวรปฏิบัติงาน | `0` = ไม่ได้เข้าเวร, `1` = มาปฏิบัติงาน |
+
   ### ตัวแปรเป้าหมาย (Target Variable - y):
-          patients_request: จำนวนคำขอเข้าพักรักษาตัวในโรงพยาบาลต่อสัปดาห์
-          <img width="1004" height="357" alt="กราฟ EDA" src="https://github.com/user-attachments/assets/81f19de4-c16d-4ec4-8167-e1a67805a28d" />
-            ค่าเฉลี่ย 64.87
-            ค่ามัธยฐาน 49.00
-            ค่าเบี่ยงเบนมาตรฐาน 58.74
-            Skewness = 2.19 ซึ่งเบ้ขวาเนื่องจากยอดผู้ป่วยพุ่งสูงในช่วงโรคระบาด
+          
   ### ตัวแปรทำนาย (Features / Predictors - X):
   #### Continuous Features:
           available_beds: จำนวนเตียงที่พร้อมใช้งานในสัปดาห์นั้น (ค่าเฉลี่ย 30.35 เตียง)
