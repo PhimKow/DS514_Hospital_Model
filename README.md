@@ -28,7 +28,7 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
 ---
 
-# **4\. Data Dictionary
+# **4\. Data Dictionary**
 (ประกอบด้วย 4 ตารางหลัก: `patients.csv`, `services_weekly.csv`, `staff.csv`, `staff_schedule.csv`)
 #### ตารางที่ 1: `patients.csv` (ข้อมูลผู้ป่วย 1,000 ราย)
 | ชื่อคอลัมน์ (Column Name) | ประเภทข้อมูล (Data Type) | คำอธิบาย (Description) | ค่าที่เป็นไปได้ / ช่วงข้อมูล (Values / Range) |
@@ -107,7 +107,7 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
 ---
 
-## 7. การพัฒนาโมเดล (Model Development)**
+## **7\. การพัฒนาโมเดล (Model Development)**
 
 กำหนดตัวชี้วัดหลักเป็น **RMSE** (เพื่อลงโทษความผิดพลาดก้อนใหญ่ในช่วงพีคของโรคระบาด) และตัวชี้วัดรองเป็น **R²** โดยเปรียบเทียบกับ 2 เกณฑ์พื้นฐาน (**Baselines**) บนชุด Test (`W42–52`):
 * **Baseline 1 (Dummy Mean):** `RMSE = 65.4301` | `R² = -0.0565`
@@ -121,7 +121,7 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
 ---
 
-## 8. การปรับแต่ง Hyperparameter และการประเมินความเสถียร (Tuning & Validation)**
+## **8\. การปรับแต่ง Hyperparameter และการประเมินความเสถียร (Tuning & Validation)**
 
 * **การปรับจูน `alpha` (Ridge & Lasso):** ทดสอบในช่วง Wide Grid ตั้งแต่ `0.0001` ถึง `10,000`
   * **ผลจากการแบ่ง 2-way vs 3-way Time Split:**
