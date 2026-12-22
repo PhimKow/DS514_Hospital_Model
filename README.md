@@ -107,7 +107,7 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
 ---
 
-## **7\. การพัฒนาโมเดล (Model Development)**
+# **7\. การพัฒนาโมเดล (Model Development)**
 
 กำหนดตัวชี้วัดหลักเป็น **RMSE** (เพื่อลงโทษความผิดพลาดก้อนใหญ่ในช่วงพีคของโรคระบาด) และตัวชี้วัดรองเป็น **R²** โดยเปรียบเทียบกับ 2 เกณฑ์พื้นฐาน (**Baselines**) บนชุด Test (`W42–52`):
 * **Baseline 1 (Dummy Mean):** `RMSE = 65.4301` | `R² = -0.0565`
@@ -121,7 +121,7 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
 ---
 
-## **8\. การปรับแต่ง Hyperparameter และการประเมินความเสถียร (Tuning & Validation)**
+# **8\. การปรับแต่ง Hyperparameter และการประเมินความเสถียร (Tuning & Validation)**
 
 * **การปรับจูน `alpha` (Ridge & Lasso):** ทดสอบในช่วง Wide Grid ตั้งแต่ `0.0001` ถึง `10,000`
   * **ผลจากการแบ่ง 2-way vs 3-way Time Split:**
@@ -192,7 +192,7 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
 ---
 
-### ตารางสรุปภาพรวมความสำเร็จของโครงการ
+# ตารางสรุปภาพรวมความสำเร็จของโครงการ
 
 | ข้อ | วัตถุประสงค์ | ตัวชี้วัดหลัก (KPI) | ผลลัพธ์ที่ทำได้จริง | สถานะ |
 | :---: | :--- | :--- | :--- | :---: |
@@ -202,7 +202,7 @@ Link Dataset: https://www.kaggle.com/datasets/jaderz/hospital-beds-management
 
 ---
 
-### ข้อเสนอแนะการพัฒนาต่อยอด:
+# ข้อเสนอแนะการพัฒนาต่อยอด:
 * **เก็บข้อมูลเพิ่มหลายปี (Multi-year Data):** ขยายชุดข้อมูลเป็นอย่างน้อย **2–3 ปี** เพื่อให้โมเดลเรียนรู้รูปแบบฤดูกาล (Seasonality) ของโรคระบาด (`flu`) ที่เกิดซ้ำหลายรอบได้จริง และใช้ `TimeSeriesSplit (Expanding Window)` ประเมินผลได้อย่างเต็มประสิทธิภาพเพื่อลดค่า SD ของความคลาดเคลื่อน[cite: 23, 24]
 * **เพิ่มฟีเจอร์พยากรณ์ล่วงหน้าและทดลองโมเดลอนุกรมเวลา/Ensemble:** เพิ่มฟีเจอร์เชิงเวลา (เช่น `lag_1`, `bed_occupancy_rate`) และปัจจัยภายนอก (เช่น ข้อมูลสภาพอากาศ ดัชนีการระบาดภายนอก) พร้อมทดลองโมเดลเฉพาะทางอย่าง **SARIMAX**, **Prophet**, หรือ **Gradient Boosting (XGBoost / LightGBM)**[cite: 23, 24]
 * **ใช้ Quantile Regression ลดความเสี่ยง Under-prediction:** พัฒนาโมเดลเพื่อทำนายเป็น **ช่วงความเชื่อมั่น (Prediction Interval)** เช่น ขอบบนสำหรับเตรียมเตียงสำรองในช่วงพีค ช่วยลดความเสี่ยงที่ฝ่ายบริหารโรงพยาบาลจะเตรียมเตียงไม่เพียงพอและต้องปฏิเสธผู้ป่วย (`patients_refused`) ได้โดยตรงครับ[cite: 23]
